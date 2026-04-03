@@ -1,0 +1,5 @@
+@EndUserText.label: 'BOM Data Service Definition'
+@ObjectModel.leadingEntity.name: 'ZPY_C_BOM_DATA'
+define service ZPY_BOM_DATA_SD {
+  expose ZPY_C_BOM_DATA as Material;
+}

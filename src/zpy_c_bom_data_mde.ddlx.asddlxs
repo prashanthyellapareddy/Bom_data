@@ -1,0 +1,83 @@
+@Metadata.layer: #CUSTOMER
+
+@UI: { headerInfo: {
+                     typeName: 'BOM Comparision of 2 Versions',
+                     typeNamePlural:'BOM Comparision of 2 Versions',
+                     title: { type: #STANDARD, value: 'Material' }
+                   },
+       presentationVariant: [{ qualifier: 'Default',
+           sortOrder: [{ by: 'Material', direction: #ASC }],
+           visualizations: [{type: #AS_LINEITEM}]
+         }]
+     }
+annotate entity ZPY_C_BOM_DATA with
+{
+  @UI: {
+     facet:          [
+                      { id:            'Matnr',
+                        purpose:       #STANDARD,
+                        type:          #IDENTIFICATION_REFERENCE,
+                        label:         'Material',
+                        position:      10
+                      }
+                     ]
+   }
+
+  @UI: {
+  ////   selectionField: [{ position: 20 }],
+      lineItem:       [{ label: 'Material',position: 20 }],
+      identification: [{ position: 20 }]
+    }
+  Material;
+
+  @UI: {  selectionField: [{ position: 25}]  ,
+           lineItem:       [{ label: 'BOM Number',position: 25 }]    }
+  @EndUserText.label: 'BOM Number'
+  BomNumber;
+
+
+  @UI: {
+   // selectionField: [{ position: 30 }],
+    lineItem:       [{ label: 'BOM Old Version',position: 40 }],
+    identification: [{ label: 'BOM Old Version',position: 40 }]
+  }
+  @EndUserText.label: 'BOM Old Version'
+
+  OldVersion;
+
+  @UI: {
+      // selectionField: [{ position: 40 }],
+       lineItem:       [{ label: 'BOM New Version',position: 45 }],
+       identification: [{ label: 'BOM New Version',position: 45 }]
+     }
+  @EndUserText.label: 'BOM New Version'
+  NewVersion;
+
+  @UI: {
+      lineItem:       [{ label: 'Part Changed/Added', position: 55 , criticalityRepresentation: #WITH_ICON, criticality: 'IconColor'}],
+      identification: [{ position: 55 }]
+    }
+
+  DeltaStatus;
+
+  @UI: {
+      lineItem:       [{ label: 'Old Quantity',position: 70, importance: #HIGH }],
+      identification: [{ position: 70 }]
+    }
+  oldmenge;
+
+  @UI: {
+        lineItem:       [{ label: 'New Quantity',position: 80 }],
+        identification: [{ position: 80 }]
+      }
+  newmenge;
+
+  @UI: {
+        lineItem:       [{ label: 'Quantity Change',position: 90, criticalityRepresentation: #WITH_ICON, criticality: 'QtyIcon'}],
+        identification: [{ position: 90 }]
+      }
+  QuantityChange;
+
+
+
+}
